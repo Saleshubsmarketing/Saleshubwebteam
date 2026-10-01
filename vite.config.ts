@@ -4,9 +4,9 @@ import { fileURLToPath } from "node:url";
 
 // Netlify sets NETLIFY=true during its build. The MCP server package
 // dynamically imports "cloudflare:workers", which only exists in the
-// Lovable server runtime. Alias that import to an inert compatibility module
-// for Netlify's static build; externalization is insufficient because Nitro's
-// server build performs its own import-resolution pass.
+// Lovable server runtime. On Netlify only, point that import at an inert
+// compatibility module. These settings must live under `vite:` — top-level
+// keys are ignored by the Lovable config wrapper.
 const isNetlify = Boolean(process.env.NETLIFY);
 const netlifyWorkersShim = fileURLToPath(
   new URL("./src/shims/cloudflare-workers.ts", import.meta.url),
@@ -30,5 +30,9 @@ export default defineConfig({
     : undefined,
   tanstackStart: {
     server: { entry: "server" },
+    // Netlify serves static files only, so pre-build every page as HTML there.
+    ...(isNetlify
+      ? { prerender: { enabled: true, crawlLinks: true, failOnError: false } }
+      : {}),
   },
 });
