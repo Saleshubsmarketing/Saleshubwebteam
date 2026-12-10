@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import heroVideo from "@/assets/saleshubs-hero.mp4.asset.json";
 import {
   ArrowRight, ShoppingBag, Mail, Search, Target, Megaphone, Layers,
   TrendingUp, Zap, Sparkles, CheckCircle2, Star, BarChart3, Activity,
@@ -15,6 +16,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Elite eCommerce growth agency for Shopify brands. Design, conversion optimization, email marketing, SEO, paid ads, funnels and Shopify management." },
       { property: "og:title", content: "SaleshubsWebOffice — Elite Shopify Growth Agency" },
       { property: "og:description", content: "Premium design, CRO, SEO, email and paid ad systems engineered to scale Shopify brands." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
@@ -43,21 +46,67 @@ const rotatingWords = ["Conversions", "Revenue", "ROAS", "Retention", "Growth"];
 
 function Hero() {
   const [wordIdx, setWordIdx] = useState(0);
+  const heroRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const heroVisibleRef = useRef(false);
+
   useEffect(() => {
     const id = setInterval(() => setWordIdx((i) => (i + 1) % rotatingWords.length), 2400);
     return () => clearInterval(id);
   }, []);
 
-  return (
-    <section className="relative overflow-hidden pt-8 pb-24">
-      <div className="absolute inset-0 grid-bg" />
-      <div className="absolute inset-x-0 top-0 h-[800px] pointer-events-none"
-           style={{ background: "var(--gradient-hero)" }} />
-      {/* floating blobs */}
-      <div className="absolute top-32 -left-24 w-96 h-96 rounded-full bg-primary/20 blur-3xl animate-float-slow" />
-      <div className="absolute top-60 -right-24 w-[28rem] h-[28rem] rounded-full bg-[var(--brand-cyan)]/15 blur-3xl animate-float" />
+  useEffect(() => {
+    const section = heroRef.current;
+    const video = videoRef.current;
+    if (!section || !video) return;
 
-      <div className="relative mx-auto max-w-7xl px-4">
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry) return;
+      heroVisibleRef.current = entry.isIntersecting;
+      if (entry.isIntersecting && !document.hidden) {
+        void video.play().catch(() => undefined);
+      } else {
+        video.pause();
+      }
+    }, { threshold: 0.1 });
+
+    const handleVisibilityChange = () => {
+      if (document.hidden || !heroVisibleRef.current) {
+        video.pause();
+      } else {
+        void video.play().catch(() => undefined);
+      }
+    };
+
+    observer.observe(section);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      video.pause();
+    };
+  }, []);
+
+  return (
+    <section ref={heroRef} className="relative isolate flex min-h-[min(720px,calc(100svh-5rem))] items-center overflow-hidden py-12 md:py-16">
+      <video
+        ref={videoRef}
+        className="absolute inset-0 h-full w-full object-cover"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        tabIndex={-1}
+      >
+        <source src={heroVideo.url} type="video/mp4" />
+      </video>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-background/55" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background/95 via-background/85 to-background/65" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/65" />
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <motion.div
