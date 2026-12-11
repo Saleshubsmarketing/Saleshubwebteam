@@ -30,9 +30,9 @@ export default defineConfig({
     : undefined,
   tanstackStart: {
     server: { entry: "server" },
-    // Netlify serves static files only, so pre-build every page as HTML there.
+    // Let Netlify serve routes through SSR instead of prerendering pages.
     ...(isNetlify
-      ? { prerender: { enabled: true, crawlLinks: true, failOnError: false } }
+      ? { prerender: { enabled: false, crawlLinks: true, failOnError: false } }
       : {}),
   },
 });
