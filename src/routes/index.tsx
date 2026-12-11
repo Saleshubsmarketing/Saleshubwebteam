@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 
+const heroVideoUrl = new URL(heroVideo.url, "https://elevate-forge-56.lovable.app").href;
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -29,6 +31,7 @@ function Index() {
       <Hero />
       <LogoMarquee />
       <Stats />
+      <DashboardShowcase />
       <Services />
       <AnalyzerPreview />
       <CaseStudies />
@@ -100,11 +103,10 @@ function Hero() {
         aria-hidden="true"
         tabIndex={-1}
       >
-        <source src={heroVideo.url} type="video/mp4" />
+        <source src={heroVideoUrl} type="video/mp4" />
       </video>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-background/55" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background/95 via-background/85 to-background/65" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/65" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background/80 via-background/55 to-background/30" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/45" />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -194,7 +196,6 @@ function Hero() {
           </div>
 
           {/* Hero dashboard mockup */}
-          <HeroDashboard />
         </div>
       </div>
     </section>
@@ -399,6 +400,16 @@ function Stats() {
             <p className="mt-2 text-sm text-muted-foreground">{s.label}</p>
           </motion.div>
         ))}
+      </div>
+    </section>
+  );
+}
+
+function DashboardShowcase() {
+  return (
+    <section className="relative overflow-hidden py-12 md:py-16">
+      <div className="mx-auto max-w-5xl px-4">
+        <HeroDashboard />
       </div>
     </section>
   );
