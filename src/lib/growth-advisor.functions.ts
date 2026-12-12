@@ -14,8 +14,8 @@ type AdvisorErr = { ok: false; error: string };
 export const growthAdvisor = createServerFn({ method: "POST" })
   .inputValidator((d) => Input.parse(d))
   .handler(async ({ data }): Promise<AdvisorOk | AdvisorErr> => {
-    const key = process.env.LOVABLE_API_KEY;
-    if (!key) return { ok: false, error: "AI gateway not configured." };
+    const key = process.env["OPENAI_API_KEY"];
+    if (!key) return { ok: false, error: "Saleshubs AI ADVISOR is not configured yet." };
 
     const prompt = `You are a senior eCommerce growth strategist. Analyze the store and produce concrete, prioritized recommendations.
 
@@ -37,33 +37,46 @@ Return ONLY valid JSON in this exact shape (no markdown, no commentary):
 Each section must have 4-6 concrete, store-specific action items.`;
 
     try {
-      const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      const res = await fetch("https://api.openai.com/v1/chat/completions", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Lovable-API-Key": key,
+          Authorization: `Bearer ${key}`,
         },
         body: JSON.stringify({
-          model: "google/gemini-3-flash-preview",
+          model: "gpt-4o-mini",
           messages: [{ role: "user", content: prompt }],
           response_format: { type: "json_object" },
         }),
       });
       if (!res.ok) {
-        if (res.status === 429) return { ok: false, error: "Rate limit hit. Try again in a moment." };
-        if (res.status === 402) return { ok: false, error: "AI credits exhausted. Top up Lovable AI." };
+        if (res.status === 401 || res.status === 403) {
+          return { ok: false, error: "OpenAI did not accept the saved API key. Check that it is active and has API access." };
+        }
+        if (res.status === 429) {
+          return { ok: false, error: "OpenAI usage limit reached. Check your OpenAI API billing and try again." };
+        }
+        if (res.status >= 500) return { ok: false, error: "OpenAI is temporarily unavailable. Please try again shortly." };
         return { ok: false, error: `AI request failed (${res.status}).` };
       }
-      const j: any = await res.json();
-      const content = j?.choices?.[0]?.message?.content;
+      const j: unknown = await res.json();
+      const content = (j as { choices?: { message?: { content?: unknown } }[] })
+        .choices?.[0]?.message?.content;
       if (!content) return { ok: false, error: "Empty AI response." };
-      const parsed = JSON.parse(content);
+      if (typeof content !== "string") return { ok: false, error: "The advisor returned an invalid response. Please try again." };
+      const parsed: unknown = JSON.parse(content);
+      const result = z.object({
+        summary: z.string().min(1),
+        sections: z.array(z.object({ title: z.string().min(1), items: z.array(z.string().min(1)) })).min(1),
+      }).safeParse(parsed);
+      if (!result.success) return { ok: false, error: "The advisor returned an incomplete result. Please try again." };
       return {
         ok: true,
-        summary: String(parsed.summary ?? ""),
-        sections: Array.isArray(parsed.sections) ? parsed.sections : [],
+        summary: result.data.summary,
+        sections: result.data.sections,
       };
     } catch (e: any) {
-      return { ok: false, error: e?.message ?? "AI request failed." };
+      console.error("Saleshubs AI ADVISOR request failed.", e);
+      return { ok: false, error: "Could not reach OpenAI. Please try again shortly." };
     }
   });
