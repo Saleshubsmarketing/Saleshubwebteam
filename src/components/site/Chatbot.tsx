@@ -11,7 +11,7 @@ export function Chatbot() {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([
-    { role: "assistant", content: "Hi! I'm your AI growth assistant. Ask me about Shopify, CRO, SEO, ads or email — or describe your store and I'll suggest next steps." },
+    { role: "assistant", content: "Hi! I'm Saleshubs AI ADVISOR. Ask me about Shopify, CRO, SEO, ads or email — or describe your store and I'll suggest next steps." },
   ]);
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -51,8 +51,8 @@ export function Chatbot() {
           <div className="px-4 py-3 border-b border-white/10 flex items-center gap-2">
             <div className="bg-gradient-brand rounded-lg p-1.5"><Sparkles className="w-4 h-4 text-white"/></div>
             <div>
-              <p className="text-sm font-semibold">AI Growth Assistant</p>
-              <p className="text-[10px] text-muted-foreground">Powered by SaleshubsWebOffice AI</p>
+              <p className="text-sm font-semibold">Saleshubs AI ADVISOR</p>
+              <p className="text-[10px] text-muted-foreground">eCommerce growth advice</p>
             </div>
           </div>
           <div className="flex-1 overflow-y-auto p-4 space-y-3">

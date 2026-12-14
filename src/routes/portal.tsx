@@ -147,7 +147,7 @@ function QuickTools() {
     { to: "/website-analyzer", icon: Gauge, label: "Website Audit" },
     { to: "/seo-analyzer", icon: Search, label: "SEO Audit" },
     { to: "/traffic-checker", icon: BarChart3, label: "Traffic" },
-    { to: "/ai-growth-advisor", icon: Sparkles, label: "AI Advisor" },
+    { to: "/ai-growth-advisor", icon: Sparkles, label: "Saleshubs AI ADVISOR" },
   ] as const;
   return (
     <div className="glass-strong rounded-3xl p-6">

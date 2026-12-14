@@ -22,7 +22,7 @@ const tools = [
   { to: "/conversion-analyzer", icon: MousePointerClick, title: "Conversion Analyzer", desc: "Audit CTAs, trust signals and checkout UX." },
   { to: "/revenue-calculator", icon: DollarSign, title: "Revenue Calculator", desc: "Forecast revenue lift from CR optimization." },
   { to: "/roi-calculator", icon: TrendingUp, title: "ROI Calculator", desc: "SEO, email, paid ads and funnel ROI." },
-  { to: "/ai-growth-advisor", icon: Sparkles, title: "AI Growth Advisor", desc: "AI strategy across SEO, funnel, email and ads." },
+  { to: "/ai-growth-advisor", icon: Sparkles, title: "Saleshubs AI ADVISOR", desc: "Tailored eCommerce strategy across SEO, funnel, email and ads." },
   { to: "/marketing-health-score", icon: Activity, title: "Marketing Health Score", desc: "Composite growth score with radar." },
 ] as const;
 

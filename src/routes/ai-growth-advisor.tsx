@@ -7,8 +7,14 @@ import { Loader2, Sparkles, AlertTriangle, CheckCircle2 } from "lucide-react";
 
 export const Route = createFileRoute("/ai-growth-advisor")({
   head: () => ({ meta: [
-    { title: "AI Growth Advisor | SaleshubsWebOffice" },
-    { name: "description", content: "AI-powered eCommerce growth strategy across SEO, funnel, email and ads." },
+    { title: "Saleshubs AI ADVISOR | eCommerce Growth Strategy" },
+    { name: "description", content: "Get tailored eCommerce growth strategies for your store from Saleshubs AI ADVISOR." },
+    { property: "og:type", content: "website" },
+    { property: "og:title", content: "Saleshubs AI ADVISOR | eCommerce Growth Strategy" },
+    { property: "og:description", content: "Get tailored eCommerce growth strategies for your store from Saleshubs AI ADVISOR." },
+    { name: "twitter:card", content: "summary" },
+    { name: "twitter:title", content: "Saleshubs AI ADVISOR | eCommerce Growth Strategy" },
+    { name: "twitter:description", content: "Get tailored eCommerce growth strategies for your store from Saleshubs AI ADVISOR." },
   ]}),
   component: Page,
 });
@@ -38,8 +44,8 @@ function Page() {
   return (
     <SiteLayout>
       <PageHero
-        eyebrow="AI Growth Advisor"
-        title={<>Your <span className="text-gradient-brand">AI growth strategist</span>, on demand.</>}
+        eyebrow="Saleshubs AI ADVISOR"
+        title={<>Your <span className="text-gradient-brand">eCommerce growth strategist</span>, on demand.</>}
         subtitle="Concrete recommendations across SEO, funnel, email, paid ads and social."
       />
       <section className="pb-24 mx-auto max-w-5xl px-4">
