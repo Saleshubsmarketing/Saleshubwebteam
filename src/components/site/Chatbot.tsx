@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { chat } from "@/lib/chat.functions";
 import { MessageCircle, X, Send, Loader2, Sparkles } from "lucide-react";
 
-type Msg = { role: "user" | "assistant"; content: string };
+type Msg = { role: "user" | "assistant"; content: string; provider?: "openai" | "built-in" };
 
 export function Chatbot() {
   const send = useServerFn(chat);
@@ -27,7 +27,7 @@ export function Chatbot() {
     setBusy(true);
     try {
       const res = await send({ data: { messages: next } });
-      if (res.ok) setMsgs([...next, { role: "assistant", content: res.reply }]);
+      if (res.ok) setMsgs([...next, { role: "assistant", content: res.reply, provider: res.provider }]);
       else setMsgs([...next, { role: "assistant", content: `⚠️ ${res.error}` }]);
     } catch (x: any) {
       setMsgs([...next, { role: "assistant", content: `⚠️ ${x?.message ?? "Failed"}` }]);
@@ -60,6 +60,11 @@ export function Chatbot() {
               <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
                 <div className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm whitespace-pre-wrap ${m.role === "user" ? "bg-gradient-brand text-white" : "glass"}`}>
                   {m.content}
+                  {m.provider && (
+                    <span className="mt-2 block border-t border-border pt-1.5 text-[10px] text-muted-foreground">
+                      {m.provider === "openai" ? "ChatGPT" : "Built-in AI backup"}
+                    </span>
+                  )}
                 </div>
               </div>
             ))}

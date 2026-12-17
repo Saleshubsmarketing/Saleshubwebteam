@@ -71,6 +71,9 @@ function Page() {
             <div className="glass-strong rounded-3xl p-6">
               <p className="text-xs uppercase text-muted-foreground">Strategic summary</p>
               <p className="mt-2 text-base">{r.summary}</p>
+              <p className="mt-4 text-xs text-muted-foreground">
+                Response by {r.provider === "openai" ? "ChatGPT" : "built-in AI backup"}
+              </p>
             </div>
             <div className="grid md:grid-cols-2 gap-4">
               {r.sections.map((s, i) => (
